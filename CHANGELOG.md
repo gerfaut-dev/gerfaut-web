@@ -16,3 +16,4 @@ The site behind gerfaut-wallet.com: static pages built with Astro and Tailwind, 
 - A privacy policy at /privacy, linked from the footer of every page: what the apps keep on the device, each request that leaves it and who receives it, what Tor covers, and what this site and its documentation send. The apps link to it from Settings › About.
 - Security headers for Cloudflare Pages, with a Content Security Policy that allows no inline script or style.
 - A sitemap, a 404 page, and a deploy workflow to Cloudflare Pages with every action pinned to a commit.
+- Wrangler 4.164.0. Its local runtime now brings undici 7.30.1 itself, so the site no longer has to force that version.
