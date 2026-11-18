@@ -1,4 +1,4 @@
-# The site has to type-check and build before it can be deployed.
+# The site has to type-check and build before a change reaches main.
 
 name: CI
 
@@ -31,8 +31,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       # Every `uses:` has to name a commit. A tag can be moved by whoever
-      # owns the action, and one of these jobs holds the token that
-      # publishes the site.
+      # owns the action, and the job would then run code nobody reviewed.
       - name: actions are pinned to a commit
         run: |
           loose=$(grep -rhoE 'uses: [^@ ]+@[^ ]+' .github/workflows/ | grep -vE '@[0-9a-f]{40}$' || true)
