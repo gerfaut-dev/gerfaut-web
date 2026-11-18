@@ -8,7 +8,7 @@ import Card from "../components/ui/Card.astro";
 // same release.
 const updated = "18 November 2026";
 
-type Item = { term: string; text: string; links?: { href: string; label: string }[] };
+type Item = { term: string; text: string };
 
 const leaves: Item[] = [
   {
@@ -17,15 +17,15 @@ const leaves: Item[] = [
   },
   {
     term: "Notifications",
-    text: "Off by default. Once on, Gerfaut also checks your wallets in the background. On Android, Live keeps a connection open, so the server also learns how long Gerfaut stays connected and from which IP addresses. The notifications themselves are made on your device, with no push service in between.",
+    text: "Off by default. Once on, Gerfaut also checks your wallets in the background. On Android, Live keeps a connection open to a server of the same operators, so it also learns how long Gerfaut stays connected and from which IP addresses. The notifications themselves are made on your device, with no push service in between.",
   },
   {
     term: "Broadcast",
-    text: "Only on Android and desktop, when you broadcast a signed transaction. It goes to your server first. If that server refuses it, the next one in your list receives it too.",
+    text: "Only on Android and desktop. Before you broadcast a signed transaction, its preview asks your server about the coins it spends. The transaction then goes to your server first. If that server cannot be reached, the next one in your list receives it. A server that refuses it stops the broadcast there.",
   },
   {
     term: "Fiat price",
-    text: "Off by default. Once on, Gerfaut asks mempool.space, or CoinGecko if you pick it, for the price in your currency, once a minute while a screen shows it, and the desktop Overview asks for the price history of its chart. Each request carries your IP address and the currency, and no wallet data. The Android price widget, if you place it, asks about every 15 minutes, even with the fiat value off.",
+    text: "Off by default. Once on, Gerfaut asks for the price in your currency once a minute while a screen shows it, and the desktop Overview asks for the price history of its chart. The source is mempool.space, or CoinGecko if you pick it or if mempool.space does not quote your currency. Each request carries your IP address and the currency, and no wallet data. The Android price widget, if you place it, asks about every 15 minutes, even with the fiat value off.",
   },
   {
     term: "Update check",
@@ -152,7 +152,10 @@ const separator = (i: number, count: number) =>
           through this site, without your IP address. Its search box is the
           exception. What you type there goes from your browser to
           <a href="https://www.mintlify.com/legal/privacy" class="link">Mintlify</a>,
-          which sees your IP address.
+          and the search loads
+          <a href="https://www.hcaptcha.com/privacy" class="link">hCaptcha</a>,
+          which sets a cookie of its own and reads details of your browser to
+          tell people from bots. Both see your IP address.
         </p>
 
         <h2 class="mt-14 font-display text-h1">Questions and changes</h2>
