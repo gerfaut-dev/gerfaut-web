@@ -6,8 +6,8 @@ import { defineConfig } from "astro/config";
 export default defineConfig({
   site: "https://gerfaut-wallet.com",
   trailingSlash: "never",
-  // download.html rather than download/index.html: Cloudflare Pages serves
-  // the first at /download, the address every link and the sitemap use,
+  // download.html rather than download/index.html: the host serves the
+  // first at /download, the address every link and the sitemap use,
   // and moves the second to /download/.
   build: { format: "file" },
   // Sentences run over several lines and around links in the markup.
