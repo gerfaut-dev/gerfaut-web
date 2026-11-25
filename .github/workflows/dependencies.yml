@@ -2,20 +2,30 @@ name: Dependencies
 
 # Known advisories in the npm packages of package-lock.json, development
 # ones included, checked by osv-scanner against osv-scanner.toml: on every
-# push to main, every pull request, every Monday, and on demand (Actions,
-# Dependencies, Run workflow). The weekly run is the one that catches an
-# advisory published while nothing here changed; when it fails, GitHub
-# notifies whoever last edited the cron line below.
+# push to main and every pull request that changes what it reads (the
+# paths below), every Monday, and on demand (Actions, Dependencies, Run
+# workflow). The weekly run is the one that catches an advisory published
+# while nothing here changed; when it fails, GitHub notifies whoever last
+# edited the cron line below. Main does not require this check, so a pull
+# request it skips is not left waiting on it.
 on:
   push:
     branches: [main]
+    paths: [package-lock.json, package.json, osv-scanner.toml, .github/workflows/dependencies.yml]
   pull_request:
+    paths: [package-lock.json, package.json, osv-scanner.toml, .github/workflows/dependencies.yml]
   schedule:
-    - cron: '23 5 * * 1'
+    - cron: '47 5 * * 1'
   workflow_dispatch:
 
 permissions:
   contents: read
+
+# A pull request pushed again stops its previous run, which nobody will
+# merge; runs on main and manual runs always finish.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   osv-scanner:
