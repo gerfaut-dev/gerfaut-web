@@ -83,12 +83,12 @@ const minisignKey = "RWTz3c4gUmglCX5Uvjthigz1ts3TS3ZSdhRNpFgOJRW/Wr4XjGlqTR3O";
         your signing device before you rely on them. If something looks wrong,
         open an issue on GitHub for the
         <a
-          href="https://github.com/gerfaut-wallet/gerfaut-mobile/issues"
+          href="https://github.com/gerfaut-dev/gerfaut-mobile/issues"
           class="beta-link">mobile app</a
         >
         or the
         <a
-          href="https://github.com/gerfaut-wallet/gerfaut-desktop/issues"
+          href="https://github.com/gerfaut-dev/gerfaut-desktop/issues"
           class="beta-link">desktop app</a
         >.
       </Alert>
@@ -141,7 +141,7 @@ const minisignKey = "RWTz3c4gUmglCX5Uvjthigz1ts3TS3ZSdhRNpFgOJRW/Wr4XjGlqTR3O";
                     <p class="mt-1 text-sm text-muted">
                       The files will appear here once one is published. Until
                       then, follow the project on
-                      <a href="https://github.com/gerfaut-wallet" class="link">
+                      <a href="https://github.com/gerfaut-dev" class="link">
                         GitHub</a
                       >.
                     </p>
@@ -154,7 +154,7 @@ const minisignKey = "RWTz3c4gUmglCX5Uvjthigz1ts3TS3ZSdhRNpFgOJRW/Wr4XjGlqTR3O";
                     <p class="mt-1 text-sm text-muted">
                       Its notes and the earlier builds are on the
                       <a
-                        href={`https://github.com/gerfaut-wallet/${platform.repo}/releases`}
+                        href={`https://github.com/gerfaut-dev/${platform.repo}/releases`}
                         class="link">releases page</a
                       >.
                     </p>
@@ -167,7 +167,7 @@ const minisignKey = "RWTz3c4gUmglCX5Uvjthigz1ts3TS3ZSdhRNpFgOJRW/Wr4XjGlqTR3O";
                     <p class="mt-1 text-sm text-muted">
                       Get them from the
                       <a
-                        href={`https://github.com/gerfaut-wallet/${platform.repo}/releases/latest`}
+                        href={`https://github.com/gerfaut-dev/${platform.repo}/releases/latest`}
                         class="link">release page</a
                       >.
                     </p>
@@ -190,8 +190,8 @@ const minisignKey = "RWTz3c4gUmglCX5Uvjthigz1ts3TS3ZSdhRNpFgOJRW/Wr4XjGlqTR3O";
 
       <p class="mx-auto mt-8 max-w-xl text-center text-sm text-muted">
         All builds and release notes live on
-        <a href="https://github.com/gerfaut-wallet" class="link"
-          >github.com/gerfaut-wallet</a
+        <a href="https://github.com/gerfaut-dev" class="link"
+          >github.com/gerfaut-dev</a
         >. The apps check there for a new release at most once a day, through
         Tor when your backend is an .onion address, and tell you when one is
         out. Turn the check off in the About settings.
@@ -218,12 +218,12 @@ const minisignKey = "RWTz3c4gUmglCX5Uvjthigz1ts3TS3ZSdhRNpFgOJRW/Wr4XjGlqTR3O";
           <span class="font-data">SHA256SUMS</span> file and its signature
           from the
           <a
-            href="https://github.com/gerfaut-wallet/gerfaut-mobile/releases/latest"
+            href="https://github.com/gerfaut-dev/gerfaut-mobile/releases/latest"
             class="link">mobile</a
           >
           or
           <a
-            href="https://github.com/gerfaut-wallet/gerfaut-desktop/releases/latest"
+            href="https://github.com/gerfaut-dev/gerfaut-desktop/releases/latest"
             class="link">desktop</a
           > release page, and save them in the folder of the file you are
           checking.
@@ -349,7 +349,7 @@ const minisignKey = "RWTz3c4gUmglCX5Uvjthigz1ts3TS3ZSdhRNpFgOJRW/Wr4XjGlqTR3O";
   async function latest(repo: string): Promise<Latest> {
     try {
       const res = await fetch(
-        `https://api.github.com/repos/gerfaut-wallet/${repo}/releases/latest`,
+        `https://api.github.com/repos/gerfaut-dev/${repo}/releases/latest`,
         {
           headers: { Accept: "application/vnd.github+json" },
           // Safari before 16 has no AbortSignal.timeout: there the card
@@ -433,7 +433,7 @@ const minisignKey = "RWTz3c4gUmglCX5Uvjthigz1ts3TS3ZSdhRNpFgOJRW/Wr4XjGlqTR3O";
     } catch {
       return null;
     }
-    const folder = `/gerfaut-wallet/${repo}/releases/download/`;
+    const folder = `/gerfaut-dev/${repo}/releases/download/`;
     if (url.origin !== "https://github.com" || !url.pathname.startsWith(folder)) {
       return null;
     }
