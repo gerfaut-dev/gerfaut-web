@@ -15,3 +15,9 @@ Desktop.ini
 node_modules/
 dist/
 .astro/
+
+# Secrets and keys: the site reads none, none is ever committed
+.env
+.env.*
+*.pem
+*.key
