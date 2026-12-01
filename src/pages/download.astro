@@ -449,10 +449,13 @@ const minisignKey = "RWTz3c4gUmglCX5Uvjthigz1ts3TS3ZSdhRNpFgOJRW/Wr4XjGlqTR3O";
       setState(slot, release === "none" ? "empty" : "elsewhere");
       return;
     }
-    // A file whose name or size is not what GitHub sends is left out, so
-    // that one odd entry cannot stop the whole card from drawing.
+    // An entry that is not a file, or a file whose name or size is not
+    // what GitHub sends, is left out, so that one odd entry cannot stop
+    // the whole card from drawing.
     const named = release.assets.filter(
       (asset) =>
+        typeof asset === "object" &&
+        asset !== null &&
         typeof asset.name === "string" &&
         typeof asset.size === "number" &&
         matchers[name]?.pattern.test(asset.name),
