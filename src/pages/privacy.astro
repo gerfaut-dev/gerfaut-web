@@ -6,7 +6,7 @@ import Card from "../components/ui/Card.astro";
 // What the apps send and to whom, as the code of the release does it.
 // A change to the network requests of an app changes this page in the
 // same release.
-const updated = "26 November 2026";
+const updated = "6 December 2026";
 
 type Item = { term: string; text: string };
 
@@ -40,7 +40,7 @@ const leaves: Item[] = [
 const never: string[] = [
   "Ask for an account, a sign-up or an e-mail address.",
   "Collect analytics, show ads, track you or send crash reports.",
-  "Contact a Gerfaut server. There is none.",
+  "Send your data to a Gerfaut server. There is none: the update check only reads a public file from this website.",
   "Hold a private key or a seed, so it cannot sign or move your bitcoin.",
   "Keep a picture from the camera. QR codes are read on the device.",
 ];
@@ -120,11 +120,13 @@ const separator = (i: number, count: number) =>
 
         <h2 class="mt-14 font-display text-h1">Tor</h2>
         <p class="mt-3">
-          Gerfaut uses Tor to reach .onion addresses, and only those. When one
-          of your servers is a .onion address, the price and the update check
-          go through Tor too, and Gerfaut sends neither while Tor is out of
-          reach. Any other server sees your IP address. If that matters to you, use
-          your own node or a VPN.
+          Gerfaut uses Tor to reach .onion addresses. With the Automatic server,
+          turn on Through Tor and the public servers are reached at their own
+          .onion addresses too. As soon as one of your servers goes through Tor,
+          the price and the update check go through Tor as well, and Gerfaut
+          sends neither while Tor is out of reach. Any other server sees your IP
+          address. If that matters to you, use Through Tor, your own node or a
+          VPN.
         </p>
 
         <h2 class="mt-14 font-display text-h1">The servers you reach</h2>
