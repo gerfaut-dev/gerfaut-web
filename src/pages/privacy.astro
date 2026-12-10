@@ -6,7 +6,7 @@ import Card from "../components/ui/Card.astro";
 // What the apps send and to whom, as the code of the release does it.
 // A change to the network requests of an app changes this page in the
 // same release.
-const updated = "6 December 2026";
+const updated = "10 December 2026";
 
 type Item = { term: string; text: string };
 
@@ -29,7 +29,7 @@ const leaves: Item[] = [
   },
   {
     term: "Update check",
-    text: "On by default on Android and desktop. At most once a day, starting a day after you first open Gerfaut, it reads the latest version from this website. It sends neither your version nor any wallet data, and Cloudflare, which hosts the site, sees your IP address. Version 0.1.0 asks the GitHub API instead, and GitHub sees your IP address. Turn it off in Settings › About. The iPhone app has no update check, since TestFlight and the App Store bring new versions.",
+    text: "On by default on Android and desktop. At most once a day, starting a day after you first open Gerfaut, it reads the latest version from this website. It sends neither your version nor any wallet data, and Cloudflare, which hosts the site, sees your IP address. Version 0.1.0 asks the GitHub API instead, and GitHub sees your IP address. Turn it off in Settings › About.",
   },
   {
     term: "Links you open",
@@ -138,8 +138,6 @@ const separator = (i: number, count: number) =>
               <><a href={policy.href} class="link">{policy.label}</a>{separator(i, policies.length)}</>
             ))
           }
-          An app store you install Gerfaut from applies its own policy as
-          well.
         </p>
 
         <h2 class="mt-14 font-display text-h1">This website</h2>

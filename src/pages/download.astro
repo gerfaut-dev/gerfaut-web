@@ -8,10 +8,9 @@ import Button from "../components/ui/Button.astro";
 import Card from "../components/ui/Card.astro";
 import CardHeader from "../components/ui/CardHeader.astro";
 
-// Listed in this order whenever the list is written out by hand: the two
-// phones side by side, then Linux, macOS, Windows. The visitor's own
-// system is only marked. A system marked `coming` has no file yet: its
-// card says so where the files would be.
+// Listed in this order whenever the list is written out by hand:
+// Android, then Linux, macOS, Windows. The visitor's own system is only
+// marked.
 const platforms = [
   {
     slot: "android",
@@ -19,13 +18,6 @@ const platforms = [
     icon: "smartphone",
     formats: "one .apk per processor",
     repo: "gerfaut-mobile",
-  },
-  {
-    slot: "iphone",
-    name: "iPhone",
-    icon: "smartphone",
-    formats: "iOS 15 or newer",
-    coming: true,
   },
   {
     slot: "linux",
@@ -59,7 +51,7 @@ const minisignKey = "RWTz3c4gUmglCX5Uvjthigz1ts3TS3ZSdhRNpFgOJRW/Wr4XjGlqTR3O";
 
 <Base
   title="Download Gerfaut · Bitcoin watch-only wallet"
-  description="Download Gerfaut for Android, iPhone, Linux, macOS and Windows. Free and open source, with checksums signed by the author's minisign key."
+  description="Download Gerfaut for Android, Linux, macOS and Windows. Free and open source, with checksums signed by the author's minisign key."
 >
   <section class="pt-16 pb-12 md:pt-24">
     <div class="site-container">
@@ -106,75 +98,60 @@ const minisignKey = "RWTz3c4gUmglCX5Uvjthigz1ts3TS3ZSdhRNpFgOJRW/Wr4XjGlqTR3O";
               <CardHeader icon={platform.icon} title={platform.name} description={platform.formats}>
                 <Fragment slot="action">
                   <Badge class="hidden" data-platform-current>Your system</Badge>
-                  {!("coming" in platform) && (
-                    <span
-                      class="font-data hidden rounded-sm bg-sunken px-2 py-1 text-data text-muted"
-                      data-release-version={platform.slot}
-                    />
-                  )}
+                  <span
+                    class="font-data hidden rounded-sm bg-sunken px-2 py-1 text-data text-muted"
+                    data-release-version={platform.slot}
+                  />
                 </Fragment>
               </CardHeader>
-              {"coming" in platform ? (
-                <div class="mt-5 border-t border-border pt-4">
-                  <p class="text-sm font-medium">Coming soon, through TestFlight.</p>
+              <div
+                class="mt-5 border-t border-border pt-4"
+                data-release={platform.slot}
+                aria-live="polite"
+              >
+                <div data-state="loading" hidden>
+                  <p class="text-sm text-muted">
+                    Checking the latest release&hellip;
+                  </p>
+                </div>
+                <div data-state="empty" hidden>
+                  <p class="text-sm font-medium">No release yet.</p>
                   <p class="mt-1 text-sm text-muted">
-                    How it differs from Android is in the
-                    <a
-                      href="https://gerfaut-wallet.com/docs/getting-started/iphone-app"
-                      class="link">docs</a
+                    The files will appear here once one is published. Until
+                    then, follow the project on
+                    <a href="https://github.com/gerfaut-dev" class="link">
+                      GitHub</a
                     >.
                   </p>
                 </div>
-              ) : (
-                <div
-                  class="mt-5 border-t border-border pt-4"
-                  data-release={platform.slot}
-                  aria-live="polite"
-                >
-                  <div data-state="loading" hidden>
-                    <p class="text-sm text-muted">
-                      Checking the latest release&hellip;
-                    </p>
-                  </div>
-                  <div data-state="empty" hidden>
-                    <p class="text-sm font-medium">No release yet.</p>
-                    <p class="mt-1 text-sm text-muted">
-                      The files will appear here once one is published. Until
-                      then, follow the project on
-                      <a href="https://github.com/gerfaut-dev" class="link">
-                        GitHub</a
-                      >.
-                    </p>
-                  </div>
-                  <div data-state="missing" hidden>
-                    <p class="text-sm font-medium">
-                      <span data-missing-version>This release</span> has no
-                      {platform.name} build.
-                    </p>
-                    <p class="mt-1 text-sm text-muted">
-                      Its notes and the earlier builds are on the
-                      <a
-                        href={`https://github.com/gerfaut-dev/${platform.repo}/releases`}
-                        class="link">releases page</a
-                      >.
-                    </p>
-                  </div>
-                  {/* Shown before the script runs and without it, as well as
-                      when GitHub gives no usable answer: it says where the
-                      files are, not that something failed. */}
-                  <div data-state="elsewhere">
-                    <p class="text-sm font-medium">The files are on GitHub.</p>
-                    <p class="mt-1 text-sm text-muted">
-                      Get them from the
-                      <a
-                        href={`https://github.com/gerfaut-dev/${platform.repo}/releases/latest`}
-                        class="link">release page</a
-                      >.
-                    </p>
-                  </div>
-                  <ul data-state="list" hidden class="space-y-2" />
+                <div data-state="missing" hidden>
+                  <p class="text-sm font-medium">
+                    <span data-missing-version>This release</span> has no
+                    {platform.name} build.
+                  </p>
+                  <p class="mt-1 text-sm text-muted">
+                    Its notes and the earlier builds are on the
+                    <a
+                      href={`https://github.com/gerfaut-dev/${platform.repo}/releases`}
+                      class="link">releases page</a
+                    >.
+                  </p>
                 </div>
-              )}
+                {/* Shown before the script runs and without it, as well as
+                    when GitHub gives no usable answer: it says where the
+                    files are, not that something failed. */}
+                <div data-state="elsewhere">
+                  <p class="text-sm font-medium">The files are on GitHub.</p>
+                  <p class="mt-1 text-sm text-muted">
+                    Get them from the
+                    <a
+                      href={`https://github.com/gerfaut-dev/${platform.repo}/releases/latest`}
+                      class="link">release page</a
+                    >.
+                  </p>
+                </div>
+                <ul data-state="list" hidden class="space-y-2" />
+              </div>
               {
                 "firstLaunch" in platform && (
                   <p class="mt-4 text-sm text-muted">
@@ -548,12 +525,7 @@ const minisignKey = "RWTz3c4gUmglCX5Uvjthigz1ts3TS3ZSdhRNpFgOJRW/Wr4XjGlqTR3O";
   if (slots.includes(named)) highlight(named);
   else {
     detectPlatform().then((detected) => {
-      if (!detected) return;
-      const card = highlight(detected.slot);
-      // A system whose app is not out yet: its card moves to the top,
-      // ahead of files the visitor has no use for. Only on a plain
-      // visit, so that a page opened on #verify never jumps.
-      if (card && detected.release === "coming" && !named) card.parentElement?.prepend(card);
+      if (detected) highlight(detected.slot);
     });
   }
 
