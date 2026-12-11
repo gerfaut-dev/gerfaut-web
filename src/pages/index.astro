@@ -27,7 +27,7 @@ const inputs = [
 
 const inputFacts = [
   "Mainnet, signet, testnet4 and regtest",
-  "Several wallets at once, named, iconed, reordered",
+  "Several wallets, each with its name and icon, in your order",
   "Sparrow and Coldcard exports read as they are",
 ] as const;
 
@@ -41,7 +41,7 @@ const phoneWidths = [300, 400, 600, 800];
 const phoneSizes = "(min-width: 1024px) 300px, 45vw";
 
 const sourceFacts = [
-  "AGPL-3.0, the apps and the core alike",
+  "Open source under AGPL-3.0",
   "Every release built by GitHub Actions from its tag",
   "Every release ships a SHA256SUMS file signed with minisign",
 ] as const;
@@ -134,11 +134,11 @@ const sourceFacts = [
   <Feature
     id="feature-android"
     title="Also in your pocket."
-    lead="The same wallets on your phone, carried over from the desktop by scanning an animated QR code."
+    lead="The same wallets on your phone. Scan an animated QR code on the desktop to bring them over."
     facts={[
       "Every wallet on one screen, with its icon and its balance",
       "Home screen widgets, amounts hidden until you ask for them",
-      "Live notifications in the background, even after a reboot, through the backend you chose",
+      "Live notifications in the background, even after a reboot",
       "Light and dark mode",
     ]}
   >
@@ -187,7 +187,7 @@ const sourceFacts = [
     facts={[
       "A file, or an animated QR code the phone scans from the desktop screen",
       "Holds descriptors and addresses, never a private key",
-      "The history of a wallet as a CSV file, filtered by date and direction",
+      "A wallet's history as a CSV file, filtered by date and direction",
       "Everything stays on your machines",
     ]}
   >
@@ -206,12 +206,12 @@ const sourceFacts = [
   <Feature
     id="feature-node"
     title="Your node. Tor built in."
-    lead="Electrum or Esplora, yours or a public one. An .onion backend needs nothing else installed."
+    lead="Electrum or Esplora, yours or a public one. An .onion server needs nothing else installed."
     facts={[
       "electrs or Fulcrum over TLS or plain TCP, Esplora over HTTPS or HTTP",
       "Self-signed certificates pinned by their fingerprint",
-      "Live notifications on desktop and Android, within seconds over Electrum, the public default included. Over Esplora, addresses the server does not push are checked a few per minute, so a payment can take longer to show",
-      "Mainnet, signet, testnet4 and regtest, each with its own backend",
+      "With notifications on, new payments show within seconds over Electrum, the Automatic server included, and a little later over Esplora",
+      "A different server for each network",
     ]}
     reverse
   >
@@ -230,11 +230,11 @@ const sourceFacts = [
   <Feature
     id="feature-security"
     title="Locked, encrypted, disguised."
-    lead="The vault is encrypted on disk. The lock is what stops someone holding your unlocked device."
+    lead="Your wallets are encrypted on disk, and a lock keeps them from anyone holding your device."
     facts={[
       "A PIN or a password to open the app, biometrics on Android",
       "Stealth mode on Android: a real calculator hides the app, type your PIN and press equals",
-      "Locked, Gerfaut shows no wallet. On Android, a lock also blocks screenshots and blanks Gerfaut in the recent apps",
+      "On Android, a lock also blocks screenshots and blanks Gerfaut in the recent apps",
       "Wrong guesses slow down: three tries, then a growing delay",
     ]}
   >
@@ -263,8 +263,7 @@ const sourceFacts = [
     title="Miniscript, read in plain words."
     lead="Every spending path of a descriptor, each timelock counted down to the block or the date it opens."
     facts={[
-      "Multisig m‑of‑n, sorted or not, and BSMS imports",
-      "Recovery paths and inheritance setups, with the coins unlocked and the wait for the next one",
+      "Recovery and inheritance paths: which coins are unlocked, and when the next ones open",
       "Every signing key with its fingerprint and derivation path",
       "The raw descriptor, one click away",
     ]}
@@ -288,9 +287,9 @@ const sourceFacts = [
     lead="Send a transaction signed elsewhere and follow it until it confirms. Gerfaut never signs."
     facts={[
       "Paste a PSBT or a raw transaction, open a file, or scan an animated QR code",
-      "Inputs, outputs and fee drawn before anything leaves",
+      "Inputs, outputs and fee shown before you send",
       "A warning for anything odd: a missing signature, a high fee, dust",
-      "Sent through the backend you chose, over Tor when that backend is an .onion",
+      "Sent through your server, over Tor when it is an .onion",
     ]}
   >
     <figure class="shot">
