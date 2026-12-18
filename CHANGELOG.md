@@ -17,3 +17,8 @@ The site behind gerfaut-wallet.com: static pages built with Astro and Tailwind, 
 - Security headers on every page, with a Content Security Policy that allows no inline script or style.
 - A sitemap and a 404 page.
 - Wrangler 4.164.0. Its local runtime now brings undici 7.30.1 itself, so the site no longer has to force that version.
+- Short addresses that lead to GitHub: /issues/desktop and /issues/android open the issues of each app, and /source/core, /source/desktop, /source/mobile, /source/web and /source/docs open each repository, or any page inside it.
+
+### Changed
+
+- Every GitHub link leads to github.com/gerfaut-wallet.
