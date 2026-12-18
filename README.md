@@ -1,19 +1,19 @@
 # gerfaut-web
 
-Website of [Gerfaut](https://github.com/gerfaut-dev), a Bitcoin watch-only wallet.
+Website of [Gerfaut](https://github.com/gerfaut-wallet), a Bitcoin watch-only wallet.
 
 ![Status: public beta](https://img.shields.io/badge/status-public%20beta-yellow) ![License: AGPL-3.0-only](https://img.shields.io/badge/license-AGPL--3.0--only-blue)
 
 ## Status: public beta
 
-Gerfaut is in public beta, and a banner at the top of every page says so. Report a problem with the site in the [issues](https://github.com/gerfaut-dev/gerfaut-web/issues) here, and a problem with an app in that app's repository ([mobile](https://github.com/gerfaut-dev/gerfaut-mobile/issues), [desktop](https://github.com/gerfaut-dev/gerfaut-desktop/issues)).
+Gerfaut is in public beta, and a banner at the top of every page says so. Report a problem with the site in the [issues](https://github.com/gerfaut-wallet/gerfaut-web/issues) here, and a problem with an app in that app's repository ([mobile](https://github.com/gerfaut-wallet/gerfaut-mobile/issues), [desktop](https://github.com/gerfaut-wallet/gerfaut-desktop/issues)).
 
 ## Scope
 
 - Product website and landing pages
 - Release downloads and how to verify them
 
-The user documentation lives in [`gerfaut-docs`](https://github.com/gerfaut-dev/gerfaut-docs), which Mintlify serves at [gerfaut-wallet.com/docs](https://gerfaut-wallet.com/docs).
+The user documentation lives in [`gerfaut-docs`](https://github.com/gerfaut-wallet/gerfaut-docs), which Mintlify serves at [gerfaut-wallet.com/docs](https://gerfaut-wallet.com/docs).
 
 ## Development
 
@@ -31,10 +31,10 @@ npm run preview  # serve the built site locally
 
 | Repository | Role |
 |---|---|
-| [`gerfaut-core`](https://github.com/gerfaut-dev/gerfaut-core) | Core Rust library |
-| [`gerfaut-mobile`](https://github.com/gerfaut-dev/gerfaut-mobile) | Mobile app (Flutter), for Android |
-| [`gerfaut-desktop`](https://github.com/gerfaut-dev/gerfaut-desktop) | Desktop app (Tauri v2, for Linux, macOS, and Windows) |
-| [`gerfaut-docs`](https://github.com/gerfaut-dev/gerfaut-docs) | User documentation (Mintlify), served at gerfaut-wallet.com/docs |
+| [`gerfaut-core`](https://github.com/gerfaut-wallet/gerfaut-core) | Core Rust library |
+| [`gerfaut-mobile`](https://github.com/gerfaut-wallet/gerfaut-mobile) | Mobile app (Flutter), for Android |
+| [`gerfaut-desktop`](https://github.com/gerfaut-wallet/gerfaut-desktop) | Desktop app (Tauri v2, for Linux, macOS, and Windows) |
+| [`gerfaut-docs`](https://github.com/gerfaut-wallet/gerfaut-docs) | User documentation (Mintlify), served at gerfaut-wallet.com/docs |
 | `gerfaut-web` | Website and downloads, this repository |
 
 ## License
