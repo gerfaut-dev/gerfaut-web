@@ -5,6 +5,7 @@ import Icon from "../components/Icon.astro";
 import Base from "../layouts/Base.astro";
 import Button from "../components/ui/Button.astro";
 import { codeWords } from "../lib/words";
+import { ownerUrl } from "../lib/github";
 import androidWallet from "../assets/android-wallet.webp";
 import androidWallets from "../assets/android-wallets.webp";
 import backup from "../assets/backup.webp";
@@ -67,7 +68,7 @@ const sourceFacts = [
           <Button href="/download" size="wide" icon="download" data-os-download>
             Download Gerfaut
           </Button>
-          <Button href="https://github.com/gerfaut-dev" variant="quiet" icon="github" external>
+          <Button href={ownerUrl} variant="quiet" icon="github" external>
             Read the source on GitHub
           </Button>
         </div>
@@ -323,7 +324,7 @@ const sourceFacts = [
           }
         </ul>
         <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2">
-          <Button href="https://github.com/gerfaut-dev" icon="github" external>
+          <Button href={ownerUrl} icon="github" external>
             Read the code on GitHub
           </Button>
           <Button href="/download#verify" variant="quiet">Verify a download</Button>

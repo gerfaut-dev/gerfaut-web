@@ -2,6 +2,7 @@
 import Base from "../layouts/Base.astro";
 import Icon from "../components/Icon.astro";
 import Card from "../components/ui/Card.astro";
+import { repoUrl } from "../lib/github";
 
 // What the apps send and to whom, as the code of the release does it.
 // A change to the network requests of an app changes this page in the
@@ -160,7 +161,7 @@ const separator = (i: number, count: number) =>
           Write to <a href="mailto:info@pandul.fr" class="link">info@pandul.fr</a>.
           Every version of this page is in the
           <a
-            href="https://github.com/gerfaut-dev/gerfaut-web/commits/main/src/pages/privacy.astro"
+            href={repoUrl("gerfaut-web", "commits/main/src/pages/privacy.astro")}
             class="link">history of the site</a
           >.
         </p>
