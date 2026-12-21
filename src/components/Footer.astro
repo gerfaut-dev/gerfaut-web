@@ -1,12 +1,13 @@
 ---
 import Mark from "./Mark.astro";
+import { ownerUrl } from "../lib/github";
 
 // In the order of the header, then the privacy policy and the mail
 // address, which the header leaves out.
 const links = [
   { href: "/download", label: "Download" },
   { href: "https://gerfaut-wallet.com/docs", label: "Docs" },
-  { href: "https://github.com/gerfaut-wallet", label: "GitHub" },
+  { href: ownerUrl, label: "GitHub" },
   { href: "/privacy", label: "Privacy" },
   { href: "mailto:info@pandul.fr", label: "info@pandul.fr" },
 ];

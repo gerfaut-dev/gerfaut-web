@@ -2,6 +2,21 @@
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
+import { writeFileSync } from "node:fs";
+import { redirectsFile } from "./src/lib/github.ts";
+
+/** Writes _redirects into the built site, from the owner in
+    src/lib/github.ts, so that the addresses the apps open follow the
+    repositories wherever they live. */
+const redirects = {
+  name: "gerfaut-redirects",
+  hooks: {
+    /** @param {{ dir: URL }} options */
+    "astro:build:done": ({ dir }) => {
+      writeFileSync(new URL("_redirects", dir), redirectsFile());
+    },
+  },
+};
 
 export default defineConfig({
   site: "https://gerfaut-wallet.com",
@@ -14,7 +29,7 @@ export default defineConfig({
   // JSX whitespace rules, the default since Astro 7, would glue their
   // words together; this keeps the space HTML would show.
   compressHTML: true,
-  integrations: [sitemap()],
+  integrations: [sitemap(), redirects],
   vite: {
     plugins: [tailwindcss()],
     build: {
